@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - First version of the SIG Genève integration: electricity, water and gas devices with their tariff (manual or read online from a https URL) and meter index.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices (weather station, plug, light, switch, motion sensor, camera), Open-Meteo example and demo manifest entries.
 
-[Unreleased]: https://github.com/gboulvin/gladys-sig-geneve/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-sig-geneve/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-sig-geneve/releases/tag/v1.1.0
