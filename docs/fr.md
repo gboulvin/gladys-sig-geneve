@@ -1,21 +1,23 @@
 # SIG Genève
 
-Intégration SIG Genève pour Gladys Assistant.
+Tarifs et compteurs d'électricité, d'eau et de gaz des SIG (Services Industriels de Genève), en Suisse.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **SIG Genève** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes, cherchez **SIG Genève** et cliquez sur **Installer**. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration**. Saisissez les tarifs de votre facture SIG en CHF : électricité et gaz au kWh, eau au m³. Vous pouvez aussi indiquer, par service, une URL https renvoyant le tarif en JSON (par exemple depuis le portail open data des SIG) et le nom du champ qui le contient : le tarif est alors lu en ligne (cloud) à l'intervalle choisi, sinon votre valeur manuelle est utilisée. Aucun compte ni mot de passe n'est nécessaire.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+L'intégration crée trois appareils : **SIG Électricité**, **SIG Eau** et **SIG Gaz**. Chacun a une valeur _tarif_ (CHF, actualisée régulièrement, avec historique) et une valeur _index_ (relevé du compteur en kWh ou m³) que vous renseignez avec l'action de scène ci-dessous.
+
+## Scènes et tableaux de bord
+
+**Déclencheur** _Tarif modifié_ : émis quand un tarif diffère du précédent (filtre par service ; variables `energy`, `price`, `previous_price`). **Actions** _Enregistrer un relevé de compteur_ (service et valeur, sortie `index`) et _Actualiser les tarifs_ (sortie `refreshed`). **Widget** _Aperçu SIG_ : tarifs et index en direct, source de chaque tarif et bouton d'actualisation.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-sig-geneve/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez un ticket sur le [dépôt GitHub](https://github.com/gboulvin/gladys-sig-geneve/issues).

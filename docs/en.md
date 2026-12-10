@@ -1,20 +1,22 @@
 # SIG Genève
 
-Tarifs + consommation (électricité, eau, gaz)
+Electricity, water and gas tariffs and meters from SIG (Services Industriels de Genève), Switzerland.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **SIG Genève** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **SIG Genève** and click **Install**. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab. Enter the tariffs of your SIG invoice in CHF: electricity and gas per kWh, water per m³. Optionally give, per service, a https URL returning the tariff as JSON (for example from the SIG open data portal) and the name of the field holding it: the tariff is then read online (cloud) at the chosen interval, otherwise your manual value is used. No account or password is needed.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates three devices: **SIG Electricity**, **SIG Water** and **SIG Gas**. Each one has a _tariff_ feature (CHF, refreshed regularly, with history) and an _index_ feature (meter reading in kWh or m³) that you fill with the scene action below.
+
+## Scenes and dashboards
+
+**Trigger** _Tariff changed_: fired when a tariff differs from the previous one (filter by service; variables `energy`, `price`, `previous_price`). **Actions** _Record a meter reading_ (service and value, output `index`) and _Refresh the tariffs_ (output `refreshed`). **Widget** _SIG overview_: live tariffs and indexes, the source of each tariff and a refresh button.
 
 ## Help
 

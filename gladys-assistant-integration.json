@@ -3,177 +3,463 @@
   "type": "device",
   "name": "SIG Genève",
   "description": {
-    "en": "Tarifs + consommation (électricité, eau, gaz)",
-    "fr": "Intégration SIG Genève pour Gladys Assistant.",
-    "de": "SIG Genève-Integration für Gladys Assistant.",
-    "es": "Integración de SIG Genève para Gladys Assistant."
+    "en": "Electricity, water and gas tariffs and meters from SIG Geneva",
+    "fr": "Tarifs et compteurs d'électricité, eau et gaz des SIG Genève",
+    "de": "Tarife und Zähler für Strom, Wasser und Gas der SIG Genf",
+    "es": "Tarifas y contadores de electricidad, agua y gas de SIG Ginebra"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-sig-geneve:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-sig-geneve/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the tariffs of your SIG invoice (CHF). Optionally, give a https URL per service to fetch the tariff online.",
+        "fr": "Saisissez les tarifs de votre facture SIG (CHF). Vous pouvez aussi donner une URL https par service pour récupérer le tarif en ligne.",
+        "de": "Geben Sie die Tarife Ihrer SIG-Rechnung ein (CHF). Optional können Sie pro Dienst eine https-URL angeben, um den Tarif online abzurufen.",
+        "es": "Introduzca las tarifas de su factura SIG (CHF). Opcionalmente, indique una URL https por servicio para obtener la tarifa en línea."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.sig-ge.ch",
+          "label": {
+            "en": "SIG website",
+            "fr": "Site des SIG",
+            "de": "SIG-Website",
+            "es": "Sitio de SIG"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "electricity_tariff",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Electricity tariff (CHF/kWh)",
+        "fr": "Tarif électricité (CHF/kWh)",
+        "de": "Stromtarif (CHF/kWh)",
+        "es": "Tarifa electricidad (CHF/kWh)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Price of one kWh of electricity.",
+        "fr": "Prix d'un kWh d'électricité.",
+        "de": "Preis einer kWh Strom.",
+        "es": "Precio de un kWh de electricidad."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "e.g. 0.25",
+        "fr": "ex. 0.25",
+        "de": "z. B. 0.25",
+        "es": "p. ej. 0.25"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 0.25,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "key": "water_tariff",
+      "type": "number",
+      "label": {
+        "en": "Water tariff (CHF/m³)",
+        "fr": "Tarif eau (CHF/m³)",
+        "de": "Wassertarif (CHF/m³)",
+        "es": "Tarifa agua (CHF/m³)"
+      },
+      "description": {
+        "en": "Price of one cubic meter of water.",
+        "fr": "Prix d'un mètre cube d'eau.",
+        "de": "Preis eines Kubikmeters Wasser.",
+        "es": "Precio de un metro cúbico de agua."
+      },
+      "placeholder": {
+        "en": "e.g. 4.5",
+        "fr": "ex. 4.5",
+        "de": "z. B. 4.5",
+        "es": "p. ej. 4.5"
+      },
+      "required": false,
+      "default": 4.5,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "key": "gas_tariff",
+      "type": "number",
+      "label": {
+        "en": "Gas tariff (CHF/kWh)",
+        "fr": "Tarif gaz (CHF/kWh)",
+        "de": "Gastarif (CHF/kWh)",
+        "es": "Tarifa gas (CHF/kWh)"
+      },
+      "description": {
+        "en": "Price of one kWh of gas.",
+        "fr": "Prix d'un kWh de gaz.",
+        "de": "Preis einer kWh Gas.",
+        "es": "Precio de un kWh de gas."
+      },
+      "placeholder": {
+        "en": "e.g. 0.12",
+        "fr": "ex. 0.12",
+        "de": "z. B. 0.12",
+        "es": "p. ej. 0.12"
+      },
+      "required": false,
+      "default": 0.12,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "key": "electricity_tariff_url",
+      "type": "string",
+      "label": {
+        "en": "Electricity tariff URL",
+        "fr": "URL du tarif électricité",
+        "de": "URL des Stromtarifs",
+        "es": "URL de la tarifa de electricidad"
+      },
+      "description": {
+        "en": "Optional https URL returning the tariff as JSON. Leave empty to use the manual value.",
+        "fr": "URL https facultative renvoyant le tarif en JSON. Laissez vide pour utiliser la valeur manuelle.",
+        "de": "Optionale https-URL, die den Tarif als JSON liefert. Leer lassen für den manuellen Wert.",
+        "es": "URL https opcional que devuelve la tarifa en JSON. Déjela vacía para usar el valor manual."
+      },
+      "placeholder": {
+        "en": "https://opendata.sig-ge.ch/api/...",
+        "fr": "https://opendata.sig-ge.ch/api/...",
+        "de": "https://opendata.sig-ge.ch/api/...",
+        "es": "https://opendata.sig-ge.ch/api/..."
+      },
+      "required": false
+    },
+    {
+      "key": "water_tariff_url",
+      "type": "string",
+      "label": {
+        "en": "Water tariff URL",
+        "fr": "URL du tarif eau",
+        "de": "URL des Wassertarifs",
+        "es": "URL de la tarifa de agua"
+      },
+      "description": {
+        "en": "Optional https URL returning the tariff as JSON. Leave empty to use the manual value.",
+        "fr": "URL https facultative renvoyant le tarif en JSON. Laissez vide pour utiliser la valeur manuelle.",
+        "de": "Optionale https-URL, die den Tarif als JSON liefert. Leer lassen für den manuellen Wert.",
+        "es": "URL https opcional que devuelve la tarifa en JSON. Déjela vacía para usar el valor manual."
+      },
+      "placeholder": {
+        "en": "https://opendata.sig-ge.ch/api/...",
+        "fr": "https://opendata.sig-ge.ch/api/...",
+        "de": "https://opendata.sig-ge.ch/api/...",
+        "es": "https://opendata.sig-ge.ch/api/..."
+      },
+      "required": false
+    },
+    {
+      "key": "gas_tariff_url",
+      "type": "string",
+      "label": {
+        "en": "Gas tariff URL",
+        "fr": "URL du tarif gaz",
+        "de": "URL des Gastarifs",
+        "es": "URL de la tarifa de gas"
+      },
+      "description": {
+        "en": "Optional https URL returning the tariff as JSON. Leave empty to use the manual value.",
+        "fr": "URL https facultative renvoyant le tarif en JSON. Laissez vide pour utiliser la valeur manuelle.",
+        "de": "Optionale https-URL, die den Tarif als JSON liefert. Leer lassen für den manuellen Wert.",
+        "es": "URL https opcional que devuelve la tarifa en JSON. Déjela vacía para usar el valor manual."
+      },
+      "placeholder": {
+        "en": "https://opendata.sig-ge.ch/api/...",
+        "fr": "https://opendata.sig-ge.ch/api/...",
+        "de": "https://opendata.sig-ge.ch/api/...",
+        "es": "https://opendata.sig-ge.ch/api/..."
+      },
+      "required": false
+    },
+    {
+      "key": "tariff_field",
+      "type": "string",
+      "label": {
+        "en": "Tariff field name",
+        "fr": "Nom du champ du tarif",
+        "de": "Feldname des Tarifs",
+        "es": "Nombre del campo de la tarifa"
+      },
+      "description": {
+        "en": "Field holding the tariff in the first record returned by the URLs.",
+        "fr": "Champ contenant le tarif dans le premier enregistrement renvoyé par les URL.",
+        "de": "Feld mit dem Tarif im ersten von den URLs gelieferten Datensatz.",
+        "es": "Campo que contiene la tarifa en el primer registro devuelto por las URL."
+      },
+      "required": false,
+      "default": "tarif"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often tariffs are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des tarifs, en secondes (une minute minimum).",
+        "de": "Wie oft die Tarife gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las tarifas, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 3600,
       "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "max": 86400
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tariff_changed",
+      "label": {
+        "en": "Tariff changed",
+        "fr": "Tarif modifié",
+        "de": "Tarif geändert",
+        "es": "Tarifa modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A SIG tariff read online or from the configuration changed.",
+        "fr": "Un tarif SIG lu en ligne ou dans la configuration a changé.",
+        "de": "Ein online oder in der Konfiguration gelesener SIG-Tarif hat sich geändert.",
+        "es": "Una tarifa de SIG leída en línea o en la configuración ha cambiado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "energy",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Service",
+            "fr": "Service",
+            "de": "Dienst",
+            "es": "Servicio"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "electricity",
+              "label": {
+                "en": "Electricity",
+                "fr": "Électricité",
+                "de": "Strom",
+                "es": "Electricidad"
+              }
+            },
+            {
+              "value": "water",
+              "label": {
+                "en": "Water",
+                "fr": "Eau",
+                "de": "Wasser",
+                "es": "Agua"
+              }
+            },
+            {
+              "value": "gas",
+              "label": {
+                "en": "Gas",
+                "fr": "Gaz",
+                "de": "Gas",
+                "es": "Gas"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "energy",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Service",
+            "fr": "Service",
+            "de": "Dienst",
+            "es": "Servicio"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "New tariff",
+            "fr": "Nouveau tarif",
+            "de": "Neuer Tarif",
+            "es": "Nueva tarifa"
+          }
+        },
+        {
+          "key": "previous_price",
+          "type": "number",
+          "label": {
+            "en": "Previous tariff",
+            "fr": "Ancien tarif",
+            "de": "Vorheriger Tarif",
+            "es": "Tarifa anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "record_reading",
+      "label": {
+        "en": "Record a meter reading",
+        "fr": "Enregistrer un relevé de compteur",
+        "de": "Zählerstand erfassen",
+        "es": "Registrar una lectura de contador"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Store the meter index of a service (kWh or m³).",
+        "fr": "Enregistre l'index du compteur d'un service (kWh ou m³).",
+        "de": "Speichert den Zählerstand eines Dienstes (kWh oder m³).",
+        "es": "Guarda el índice del contador de un servicio (kWh o m³)."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "energy",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Service",
+            "fr": "Service",
+            "de": "Dienst",
+            "es": "Servicio"
+          },
+          "options": [
+            {
+              "value": "electricity",
+              "label": {
+                "en": "Electricity",
+                "fr": "Électricité",
+                "de": "Strom",
+                "es": "Electricidad"
+              }
+            },
+            {
+              "value": "water",
+              "label": {
+                "en": "Water",
+                "fr": "Eau",
+                "de": "Wasser",
+                "es": "Agua"
+              }
+            },
+            {
+              "value": "gas",
+              "label": {
+                "en": "Gas",
+                "fr": "Gaz",
+                "de": "Gas",
+                "es": "Gas"
+              }
+            }
+          ]
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "label": {
+            "en": "Meter index",
+            "fr": "Index du compteur",
+            "de": "Zählerstand",
+            "es": "Índice del contador"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "index",
+          "type": "number",
+          "label": {
+            "en": "Recorded index",
+            "fr": "Index enregistré",
+            "de": "Gespeicherter Stand",
+            "es": "Índice registrado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_tariffs",
+      "label": {
+        "en": "Refresh the tariffs",
+        "fr": "Actualiser les tarifs",
+        "de": "Tarife aktualisieren",
+        "es": "Actualizar las tarifas"
+      },
+      "description": {
+        "en": "Read the electricity, water and gas tariffs now.",
+        "fr": "Lit tout de suite les tarifs d'électricité, d'eau et de gaz.",
+        "de": "Liest jetzt die Tarife für Strom, Wasser und Gas.",
+        "es": "Lee ahora las tarifas de electricidad, agua y gas."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "number",
+          "label": {
+            "en": "Tariffs refreshed",
+            "fr": "Tarifs actualisés",
+            "de": "Aktualisierte Tarife",
+            "es": "Tarifas actualizadas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_overview",
+      "label": {
+        "en": "SIG overview",
+        "fr": "Aperçu SIG",
+        "de": "SIG-Übersicht",
+        "es": "Resumen SIG"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Tariffs and meter indexes for electricity, water and gas.",
+        "fr": "Tarifs et index de compteur : électricité, eau et gaz.",
+        "de": "Tarife und Zählerstände für Strom, Wasser und Gas.",
+        "es": "Tarifas e índices de contador: electricidad, agua y gas."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["CH"]
 }

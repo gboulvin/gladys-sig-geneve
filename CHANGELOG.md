@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the SIG Genève integration, created from the Gladys JavaScript template.
+- First version of the SIG Genève integration: electricity, water and gas devices with their tariff (manual or read online from a https URL) and meter index.
+- `tariff_changed` scene trigger, `record_reading` and `refresh_tariffs` scene actions, and the `energy_overview` dashboard widget.
+- Manifest texts in English, French, German and Spanish; documentation in the same four languages; new cover image.
+- Integration limited to Switzerland (`countries: ["CH"]`), cloud transport.
+
+### Changed
+
+- Integration SDK checked at its latest version (0.16.1, no bump needed).
+
+### Removed
+
+- The template's demo devices (weather station, plug, light, switch, motion sensor, camera), Open-Meteo example and demo manifest entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-sig-geneve/commits/main

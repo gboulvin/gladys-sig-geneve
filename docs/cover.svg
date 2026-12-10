@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e30613"/>
+      <stop offset="1" stop-color="#9b0a14"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="650" cy="90" r="190" fill="#ffffff" opacity="0.07"/>
+  <circle cx="90" cy="500" r="150" fill="#ffffff" opacity="0.07"/>
+  <!-- three service pictograms: electricity, water, gas -->
+  <g transform="translate(130 120)">
+    <circle cx="70" cy="70" r="70" fill="#ffffff"/>
+    <path d="M82 20 L44 80 H68 L58 120 L100 56 H76 Z" fill="#f6b300"/>
+  </g>
+  <g transform="translate(330 120)">
+    <circle cx="70" cy="70" r="70" fill="#ffffff"/>
+    <path d="M70 18 C70 18 36 60 36 86 A34 34 0 0 0 104 86 C104 60 70 18 70 18 Z" fill="#1e88e5"/>
+  </g>
+  <g transform="translate(530 120)">
+    <circle cx="70" cy="70" r="70" fill="#ffffff"/>
+    <path d="M70 18 C78 44 104 58 100 88 A30 30 0 0 1 40 88 C40 74 48 66 54 58 C56 70 62 72 64 72 C60 54 62 34 70 18 Z" fill="#fb8c00"/>
+  </g>
+  <text x="400" y="365" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="bold" fill="#ffffff">SIG Genève</text>
+  <text x="400" y="425" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="32" fill="#ffffff">Tarifs · Consommation</text>
+  <text x="400" y="480" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#ffd9dc">Électricité · Eau · Gaz</text>
+</svg>
